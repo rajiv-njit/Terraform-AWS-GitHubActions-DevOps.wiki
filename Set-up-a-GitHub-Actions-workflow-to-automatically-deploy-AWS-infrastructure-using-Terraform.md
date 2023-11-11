@@ -12,10 +12,10 @@ Write your Terraform configuration files (main.tf, variables.tf, etc.) to define
 ### Step 3: Set Up AWS Credentials
 In GitHub Actions, you need to set up AWS credentials securely. You can use GitHub Secrets for this.
 
-Go to your GitHub repository.
-Navigate to "Settings" > "Secrets" > "New repository secret."
-Name the secret AWS_ACCESS_KEY_ID and add your AWS access key.
-Name the secret AWS_SECRET_ACCESS_KEY and add your AWS secret key.
+* Go to your GitHub repository.
+* Navigate to "Settings" > "Secrets" > "New repository secret."
+* Name the secret AWS_ACCESS_KEY_ID and add your AWS access key.
+* Name the secret AWS_SECRET_ACCESS_KEY and add your AWS secret key.
 
 ### Step 4: Create GitHub Actions Workflow
 Create a new file in your repository under the path .github/workflows/terraform.yml. This file will define your GitHub Actions workflow.
@@ -23,12 +23,10 @@ Create a new file in your repository under the path .github/workflows/terraform.
 Here's a basic example:
 
 `name: Terraform Deploy`
-
 `on:`
   `push:`
     `branches:`
       `- main`
-
 `jobs:`
   `terraform:`
     `runs-on: ubuntu-latest`
