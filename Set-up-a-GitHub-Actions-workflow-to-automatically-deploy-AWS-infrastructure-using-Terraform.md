@@ -3,8 +3,8 @@ let's break down the steps for setting up a GitHub Actions workflow to automatic
 ### Step 1: Clone Your Repository
 First, make sure you have your project on GitHub. If not, create a new repository and clone it to your local machine.
 
-git clone https://github.com/yourusername/terraform-aws-githubactions-devops.git
-cd terraform-aws-githubactions-devops
+`git clone https://github.com/yourusername/terraform-aws-githubactions-devops.git`
+`cd terraform-aws-githubactions-devops`
 
 ### Step 2: Create Terraform Configuration
 Write your Terraform configuration files (main.tf, variables.tf, etc.) to define your AWS infrastructure. Ensure your Terraform files are in a directory, for example, terraform/.
@@ -56,9 +56,9 @@ This workflow triggers on pushes to the main branch. It checks out the repositor
 ### Step 5: Commit and Push
 Commit your changes and push them to your GitHub repository:
 
-git add .github/workflows/terraform.yml
-git commit -m "Add GitHub Actions workflow for Terraform"
-git push origin main
+`git add .github/workflows/terraform.yml`
+`git commit -m "Add GitHub Actions workflow for Terraform"`
+`git push origin main`
 
 ### Step 6: Monitor GitHub Actions
 Go to the "Actions" tab on your GitHub repository to monitor the progress of your workflow. You should see your Terraform workflow running.
