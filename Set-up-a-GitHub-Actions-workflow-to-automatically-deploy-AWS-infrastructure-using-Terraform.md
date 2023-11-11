@@ -8,6 +8,7 @@ First, make sure you have your project on GitHub. If not, create a new repositor
 `cd Terraform-AWS-GitHubActions-DevOps`
 
 ### Step 2: Create Terraform Configuration
+
 Write your Terraform configuration files (main.tf, variables.tf, etc.) to define your AWS infrastructure. Ensure your Terraform files are in a directory, for example, terraform/.
 
 Below is a basic template for the main Terraform files: main.tf and variables.tf. You can use these templates as a starting point and customize them according to your specific AWS infrastructure requirements.
@@ -17,7 +18,7 @@ main.tf
   region = "us-east-1" # Update with your desired AWS region
 }
 
-# Define your AWS resources below
+**Define your AWS resources below**
 resource "aws_instance" "example_instance" {
   ami           = "ami-0c55b159cbfafe1f0" # Update with your desired AMI ID
   instance_type = "t2.micro"
@@ -36,7 +37,7 @@ variable "aws_secret_key" {
   description = "AWS secret key"
 }
 
-# Add any additional variables as needed for your infrastructure
+**Add any additional variables as needed for your infrastructure**
 `
 * In the main.tf file, you'll find a basic AWS provider configuration and an example resource (EC2 instance). Update the region, AMI ID, and key pair name according to your preferences.
 * In the variables.tf file, you have placeholders for AWS access key and secret key. However, it's recommended not to hardcode sensitive information directly in your Terraform files. Instead, you can reference these variables and set their values using environment variables, Terraform variables, or other secure methods.
