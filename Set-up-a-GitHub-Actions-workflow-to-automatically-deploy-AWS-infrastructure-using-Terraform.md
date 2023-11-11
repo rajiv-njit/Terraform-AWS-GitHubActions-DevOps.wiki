@@ -51,6 +51,26 @@ In GitHub Actions, you need to set up AWS credentials securely. You can use GitH
 * Name the secret AWS_ACCESS_KEY_ID and add your AWS access key.
 * Name the secret AWS_SECRET_ACCESS_KEY and add your AWS secret key.
 
+**How are you ensuring my sensitive information not exposed as this is Public repository? can anyone access Secrets from repository?**
+
+Security is a critical concern when dealing with secrets in a public repository. While GitHub Actions allows you to use secrets to protect sensitive information, it's important to note that secrets are not directly exposed in the GitHub repository. They are securely stored and can only be accessed by GitHub Actions workflows during the runtime.
+
+Here are some key points to understand how GitHub Actions handles secrets:
+
+* Secrets Storage: GitHub securely stores secrets, and they are not accessible directly by users, even if the repository is public.
+* Encrypted Environment: GitHub Actions provides an encrypted environment for running workflows. Secrets are decrypted only when they are needed during the workflow execution.
+* Scoped Access: Secrets are scoped to specific workflows or jobs. They are not exposed globally to all workflows in a repository.
+* Access Control: Users with write or admin access to the repository can create, update, and manage secrets. However, viewers (read-only access) cannot access or modify secrets.
+
+Despite these measures, it's essential to be cautious and follow best practices to minimize the risk:
+
+* Avoid Hardcoding Secrets: Never hardcode sensitive information directly in your code or configuration files.
+* Use Environment Variables: Reference secrets as environment variables in your GitHub Actions workflow. GitHub Actions automatically masks secrets in the workflow logs to prevent accidental exposure.
+* Review Access Permissions: Regularly review and audit the access permissions for your repository to ensure that only authorized users have access to sensitive information.
+* Monitor Workflow Runs: Keep an eye on the GitHub Actions workflow runs, especially if they include steps that use secrets. This helps you quickly identify any unexpected behavior.
+
+By following these practices, you can leverage GitHub Actions secrets in a public repository while minimizing the risk of exposing sensitive information.
+
 ### Step 4: Create GitHub Actions Workflow
 Create a new file in your repository under the path .github/workflows/terraform.yml. This file will define your GitHub Actions workflow.
 
