@@ -4,6 +4,7 @@ let's break down the steps for setting up a GitHub Actions workflow to automatic
 First, make sure you have your project on GitHub. If not, create a new repository and clone it to your local machine.
 
 `git clone https://github.com/yourusername/terraform-aws-githubactions-devops.git`
+
 `cd terraform-aws-githubactions-devops`
 
 ### Step 2: Create Terraform Configuration
@@ -23,10 +24,12 @@ Create a new file in your repository under the path .github/workflows/terraform.
 Here's a basic example:
 
 `name: Terraform Deploy`
+
 `on:`
   `push:`
     `branches:`
       `- main`
+
 `jobs:`
   `terraform:`
     `runs-on: ubuntu-latest`
