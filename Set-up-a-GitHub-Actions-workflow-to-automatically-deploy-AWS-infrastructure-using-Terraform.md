@@ -3,12 +3,44 @@ let's break down the steps for setting up a GitHub Actions workflow to automatic
 ### Step 1: Clone Your Repository
 First, make sure you have your project on GitHub. If not, create a new repository and clone it to your local machine.
 
-`git clone https://github.com/yourusername/terraform-aws-githubactions-devops.git`
+`git clone git@github.com:rajiv-njit/Terraform-AWS-GitHubActions-DevOps.git`
 
-`cd terraform-aws-githubactions-devops`
+`cd Terraform-AWS-GitHubActions-DevOps`
 
 ### Step 2: Create Terraform Configuration
 Write your Terraform configuration files (main.tf, variables.tf, etc.) to define your AWS infrastructure. Ensure your Terraform files are in a directory, for example, terraform/.
+
+Below is a basic template for the main Terraform files: main.tf and variables.tf. You can use these templates as a starting point and customize them according to your specific AWS infrastructure requirements.
+
+main.tf
+`provider "aws" {
+  region = "us-east-1" # Update with your desired AWS region
+}
+
+# Define your AWS resources below
+resource "aws_instance" "example_instance" {
+  ami           = "ami-0c55b159cbfafe1f0" # Update with your desired AMI ID
+  instance_type = "t2.micro"
+  key_name      = "your-key-pair-name"    # Update with your key pair name
+
+  tags = {
+    Name = "example-instance"
+  }
+}
+`
+`variable "aws_access_key" {
+  description = "AWS access key"
+}
+
+variable "aws_secret_key" {
+  description = "AWS secret key"
+}
+
+# Add any additional variables as needed for your infrastructure
+`
+* In the main.tf file, you'll find a basic AWS provider configuration and an example resource (EC2 instance). Update the region, AMI ID, and key pair name according to your preferences.
+* In the variables.tf file, you have placeholders for AWS access key and secret key. However, it's recommended not to hardcode sensitive information directly in your Terraform files. Instead, you can reference these variables and set their values using environment variables, Terraform variables, or other secure methods.
+* Make sure to customize these templates based on your specific infrastructure needs, and feel free to add more resources or configurations as required.
 
 ### Step 3: Set Up AWS Credentials
 In GitHub Actions, you need to set up AWS credentials securely. You can use GitHub Secrets for this.
